@@ -16,12 +16,10 @@ class PropertyManagementSeeder extends Seeder
         [
             'email' => 'admin@pelekproperties.co.ke',
             'name' => 'Admin User',
-            'password' => 'Pelek@2025',
         ],
         [
             'email' => 'pelekproperties2025@gmail.com',
             'name' => 'Admin User',
-            'password' => 'Pelek@2025',
         ],
     ];
 
@@ -45,7 +43,7 @@ class PropertyManagementSeeder extends Seeder
                 ['email' => $adminData['email']],
                 [
                     'name' => $adminData['name'],
-                    'password' => Hash::make($adminData['password']),
+                    'password' => Hash::make(env('DEMO_ADMIN_PASSWORD', 'ChangeMe123!')),
                 ]
             );
             

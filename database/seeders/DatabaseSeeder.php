@@ -15,17 +15,18 @@ class DatabaseSeeder extends Seeder
         // First run RolesAndPermissionsSeeder to create roles
         $this->call(RolesAndPermissionsSeeder::class);
 
-        // Admin users data
+        // Local demo accounts only. Set DEMO_ADMIN_PASSWORD in .env.
+        // Never use these credentials in production.
         $adminUsers = [
             [
                 'email' => 'admin@pelekproperties.co.ke',
                 'name' => 'Admin User',
-                'password' => 'Pelek@2025',
+                'password' => env('DEMO_ADMIN_PASSWORD', 'ChangeMe123!'),
             ],
             [
                 'email' => 'pelekproperties2025@gmail.com',
                 'name' => 'Admin User',
-                'password' => 'Pelek@2025',
+                'password' => env('DEMO_ADMIN_PASSWORD', 'ChangeMe123!'),
             ],
         ];
 
